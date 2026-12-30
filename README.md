@@ -27,19 +27,15 @@ Each key except `name` takes one value or a list.
 
 <!-- ha-marketplace:exclude-start -->
 
-## Install with HACS
+## Install from the Marketplace
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=timmo001&repository=ha-dashboard-collections&category=plugin)
 
-1. Open the button above, or search for `Dashboard Collections` in HACS.
-2. Install it from HACS.
-3. Open `Settings -> Dashboards -> three dots menu -> Resources`.
-4. Add this Lovelace resource:
+1. Open the repository in the Marketplace with the button above, or search for **Dashboard Collections** in the Marketplace
+2. Select **Install**
+3. Reload your browser
 
-   - URL: `/hacsfiles/ha-dashboard-collections/ha-dashboard-collections.js`
-   - Type: `module`
-
-5. Reload Lovelace resources or refresh Home Assistant.
+The Marketplace adds the dashboard resource for you.
 
 <!-- ha-marketplace:exclude-end -->
 
@@ -114,12 +110,12 @@ If you run Home Assistant OS or Supervised, you can use the SSH app:
 4. Optionally set `PUBLISH_PORT` if your SSH service is not on port `22`.
 5. Run `pnpm publish-to-local`.
 6. Open `Settings -> Dashboards -> three dots menu -> Resources`.
-7. Add this Lovelace resource:
+7. Add this dashboard resource:
 
    - URL: `/local/community/ha-dashboard-collections/ha-dashboard-collections.js`
    - Type: `module`
 
-8. Reload Lovelace resources or refresh Home Assistant.
+8. Reload the dashboard resources or refresh Home Assistant.
 
 ## Development
 
@@ -134,7 +130,7 @@ pnpm run check
 
 ## Release layout
 
-- HACS release asset: `ha-dashboard-collections.js`
+- Marketplace release asset: `ha-dashboard-collections.js`
 - Local build output: `dist/ha-dashboard-collections.js`
 - Local publish target: `/config/www/community/ha-dashboard-collections/ha-dashboard-collections.js`
 - Recommended local dev resource URL: `/local/community/ha-dashboard-collections/ha-dashboard-collections.js`

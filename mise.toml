@@ -19,7 +19,7 @@ description = "Install dependencies"
 run = "pnpm install --frozen-lockfile"
 
 [tasks.build]
-description = "Bundle the Lovelace resource and type-check it"
+description = "Bundle the dashboard resource and type-check it"
 depends = ["install"]
 run = "pnpm run build"
 
