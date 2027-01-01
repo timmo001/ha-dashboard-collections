@@ -129,26 +129,28 @@ const loadCardConstructor = async (
   return helpers.createCardElement({ type }).constructor;
 };
 
-/**
- * Home Assistant loads `ha-form`, `ha-sortable` and the selectors on demand.
- * Loading the tile card editor pulls them in when the strategy editor opens
- * before anything else has.
- */
-export const loadEditorElements = async () => {
-  if (customElements.get("ha-form") && customElements.get("ha-sortable")) {
-    return;
-  }
-
-  const tileCard = await loadCardConstructor("tile");
-
-  await tileCard?.getConfigElement?.();
-};
-
 /** Home Assistant's heading card editor. */
 export const loadHeadingCardEditor = async () => {
   const headingCard = await loadCardConstructor("heading");
 
   return headingCard?.getConfigElement?.();
+};
+
+/**
+ * Home Assistant loads `ha-form`, `ha-sortable`, `ha-expansion-panel` and the
+ * selectors on demand. Loading the heading card editor pulls them in when the
+ * strategy editor opens before anything else has.
+ */
+export const loadEditorElements = async () => {
+  if (
+    customElements.get("ha-form") &&
+    customElements.get("ha-sortable") &&
+    customElements.get("ha-expansion-panel")
+  ) {
+    return;
+  }
+
+  await loadHeadingCardEditor();
 };
 
 /** Applies an edited `CollectionMatch` to a collection or section config. */
